@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   images: {
+    // Kuota optimasi gambar Vercel habis (402); route /api sudah memberi cache immutable.
+    unoptimized: true,
     localPatterns: [
       { pathname: "/api/project-logo/**" },
       { pathname: "/api/journal-photo/**" },
