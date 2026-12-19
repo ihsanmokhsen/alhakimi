@@ -5,8 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { FadeIn } from "@/components/portfolio/fade-in";
-import { WorksGallery } from "@/components/portfolio/works-gallery";
-import { WorksShowcase } from "@/components/portfolio/works-showcase";
+import { WorksMinimal } from "@/components/portfolio/works-minimal";
 import type { ProjectCard } from "@/lib/data/projects";
 
 const PortfolioModal = dynamic(
@@ -16,10 +15,8 @@ const PortfolioModal = dynamic(
 
 type PortfolioGridProps = {
   projects: ProjectCard[];
-  /** Ganti tampilan grid ikon dengan galeri kartu horizontal (dipakai di /works). */
+  /** Ganti grid ikon dengan katalog minimalis (dipakai di beranda dan /works). */
   gallery?: boolean;
-  /** Bersama `gallery`: tampilkan semua karya sekaligus (katalog) alih-alih tumpukan kartu. */
-  showcase?: boolean;
 };
 
 type ViewMode = "grid" | "list";
@@ -45,7 +42,7 @@ function ListModeIcon() {
   );
 }
 
-export function PortfolioGrid({ projects, gallery = false, showcase = false }: PortfolioGridProps) {
+export function PortfolioGrid({ projects, gallery = false }: PortfolioGridProps) {
   const [activeProject, setActiveProject] = useState<ProjectCard | null>(null);
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
@@ -126,11 +123,7 @@ export function PortfolioGrid({ projects, gallery = false, showcase = false }: P
         </div>
 
         {visibleProjects.length > 0 && viewMode === "grid" && gallery ? (
-          showcase ? (
-            <WorksShowcase onOpen={setActiveProject} projects={visibleProjects} />
-          ) : (
-            <WorksGallery onOpen={setActiveProject} projects={visibleProjects} />
-          )
+          <WorksMinimal onOpen={setActiveProject} projects={visibleProjects} />
         ) : null}
 
         {visibleProjects.length > 0 && viewMode === "grid" && !gallery ? (

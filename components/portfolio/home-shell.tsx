@@ -137,7 +137,7 @@ export function HomeShell({ projects, heroTitle, heroSubtitle, heroImageVersion 
         className="relative scroll-mt-20 bg-[color:var(--surface)] px-4 pb-24 pt-16 sm:px-6 sm:pt-20 lg:px-8"
         id="works"
       >
-        <PortfolioGrid gallery projects={projects} showcase />
+        <PortfolioGrid gallery projects={projects} />
       </section>
 
       {/* ─────── FOOTER ─────── */}
